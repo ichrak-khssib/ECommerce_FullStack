@@ -9,7 +9,7 @@ import {
   removeFromCart,
 } from "../../store/actions";
 import {formatPrice} from "../../utils/formatPrice";
-import truncateText from "../../utils/truncateText";
+import truncateText from "../../utils/TruncateText.js";
 
 const ItemContent = ({
   productId,

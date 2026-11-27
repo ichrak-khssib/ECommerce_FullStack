@@ -1,0 +1,82 @@
+
+services:
+
+  # ===============================
+  # MYSQL DATABASE
+  # ===============================
+  mysqldb:
+    image: mysql:8.0
+    container_name: ecom-mysql
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ecomsb
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    ports:
+      - "3306:3306"
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ===============================
+  # SPRING BOOT BACKEND
+  # ===============================
+  backend:
+    image: khssib/ecom-backend:1.0.0
+    container_name: ecom-backend
+    restart: on-failure
+
+    depends_on:
+      mysqldb:
+        condition: service_healthy
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SERVER_PORT: 8080
+
+      DB_HOST: mysqldb
+      DB_PORT: 3306
+      DB_NAME: ecomsb
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MS: 3000000
+      JWT_COOKIE_NAME: jwt
+
+      FRONTEND_URL: http://localhost:5173
+
+      PROJECT_IMAGE: images
+      IMAGE_BASE_URL: http://localhost:8080/images
+
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+
+  # ===============================
+  # REACT FRONTEND
+  # ===============================
+  frontend:
+    image: khssib/ecom-frontend:1.0.1
+    container_name: ecom-frontend
+    restart: unless-stopped
+
+    depends_on:
+      - backend
+
+    ports:
+      - "5173:80"
+
+# ===============================
+# PERSISTENT MYSQL STORAGE
+# ===============================
+volumes:
+  mysql_data:

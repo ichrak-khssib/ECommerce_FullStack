@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { productReducer } from "./ProductReducer";
-import { errorReducer } from "./errorReducer";
+import { errorReducer } from "./ErrorReducer.js";
 import { cartReducer } from "./cartReducer";
 import authReducer from "./authReducer";
 import paymentMethodReducer from "./paymentMethodReducer";
