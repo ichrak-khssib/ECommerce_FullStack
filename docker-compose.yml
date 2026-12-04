@@ -1,9 +1,7 @@
 
 services:
 
-  # ===============================
-  # MYSQL DATABASE
-  # ===============================
+  
   mysqldb:
     image: mysql:8.0
     container_name: ecom-mysql
@@ -26,9 +24,7 @@ services:
       retries: 10
       start_period: 30s
 
-  # ===============================
-  # SPRING BOOT BACKEND
-  # ===============================
+  
   backend:
     image: khssib/ecom-backend:1.0.0
     container_name: ecom-backend
@@ -61,9 +57,7 @@ services:
 
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
 
-  # ===============================
-  # REACT FRONTEND
-  # ===============================
+ 
   frontend:
     image: khssib/ecom-frontend:1.0.1
     container_name: ecom-frontend
@@ -75,8 +69,6 @@ services:
     ports:
       - "5173:80"
 
-# ===============================
-# PERSISTENT MYSQL STORAGE
-# ===============================
+
 volumes:
   mysql_data:
