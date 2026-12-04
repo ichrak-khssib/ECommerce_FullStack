@@ -22,8 +22,8 @@ pipeline {
 
         stage('Build Docker Images') {
             steps {
-                sh 'docker build -t khssib/ecom-backend:1.0.1 ./ecom-backend'
-                sh 'docker build -t khssib/ecom-frontend:1.0.2 ./ecom-frontend'
+                sh 'docker build -t khssib/ecom-backend:1.0.2 ./ecom-backend'
+		sh 'docker build -t khssib/ecom-frontend:1.0.1 ./ecom-frontend'
             }
         }
 
@@ -35,8 +35,8 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
-                    sh 'docker push khssib/ecom-backend:1.0.1'
-                    sh 'docker push khssib/ecom-frontend:1.0.2'
+                    sh 'docker push khssib/ecom-backend:1.0.2'
+		    sh 'docker push khssib/ecom-frontend:1.0.1'
                     sh 'docker logout'
                 }
             }
