@@ -26,7 +26,7 @@ services:
 
   
   backend:
-    image: khssib/ecom-backend:1.0.0
+    image: khssib/ecom-backend:1.0.2
     container_name: ecom-backend
     restart: on-failure
 

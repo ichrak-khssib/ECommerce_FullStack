@@ -100,8 +100,9 @@ public class WebSecurityConfig {
                         .requestMatchers("/api/test/**").permitAll()
                         .requestMatchers("/images/**").permitAll()
                         .requestMatchers("/favicon.ico").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/info", "/actuator/prometheus").permitAll()
                         .anyRequest().authenticated()
-        );
+                     );
 
         http.authenticationProvider(authenticationProvider());
         http.addFilterBefore( authenticationJwtTokenFilter() , UsernamePasswordAuthenticationFilter.class);
